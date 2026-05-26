@@ -1,0 +1,40 @@
+@startuml kafka-topic-contracts
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+package "Input Topics" {
+  queue "input.customer\nKey: customerId\nValue: BIAN_CUSTOMER" as TCustomer
+  queue "input.account\nKey: accountId\nValue: BIAN_ACCOUNT" as TAccount
+  queue "input.account.balance\nKey: accountId\nValue: BIAN_BALANCE" as TBalance
+}
+
+package "Kafka Streams State" {
+  database "customersTable\nKTable<customerId, Customer>" as CustomersTable
+  database "accountsTable\nKTable<accountId, Account>" as AccountsTable
+  database "balancesTable\nKTable<accountId, Balance>" as BalancesTable
+  database "accountsByCustomer\nKTable<customerId, AccountCollection>" as AccountsByCustomer
+}
+
+package "Output Topics" {
+  queue "account.balance.enriched\nKey: accountId\nValue: ENRICHED_ACCOUNT_BALANCE" as TEnrichedAccountBalance
+  queue "customer.account.enriched\nKey: customerId\nValue: ENRICHED_CUSTOMER_ACCOUNT" as TEnrichedCustomerAccount
+}
+
+TCustomer --> CustomersTable
+TAccount --> AccountsTable
+TBalance --> BalancesTable
+
+AccountsTable --> TEnrichedAccountBalance : join with balancesTable
+BalancesTable --> TEnrichedAccountBalance : join with accountsTable
+
+AccountsTable --> AccountsByCustomer : groupBy customerId
+CustomersTable --> TEnrichedCustomerAccount : join with accountsByCustomer
+AccountsByCustomer --> TEnrichedCustomerAccount
+
+note bottom of AccountsByCustomer
+The repartition/grouping step is required because
+accounts are keyed by accountId, but the customer view
+is keyed by customerId.
+end note
+@enduml

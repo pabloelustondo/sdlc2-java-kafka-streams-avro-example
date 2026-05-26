@@ -1,0 +1,45 @@
+@startuml local-runtime-architecture
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Developer" as Dev
+component "VS Code" as VSCode
+component "Maven" as Maven
+component "GitHub Copilot\noptional support" as Copilot
+
+package "Local Machine" {
+  component "Java 17" as Java
+  component "Kafka Streams App" as App
+  component "SampleDataProducer" as Producer
+  component "OutputVerifierConsumer" as Consumer
+}
+
+package "Docker Compose" {
+  component "Kafka / Confluent Broker" as Kafka
+  component "Schema Registry" as SchemaRegistry
+}
+
+folder "src/main/avro\ncanonical schemas" as AvroSchemas
+folder "sample-data\nJSON fixtures" as Fixtures
+folder "expected-output\nGolden fixtures" as Expected
+
+Dev --> VSCode
+VSCode --> Maven
+VSCode --> Copilot
+Maven --> Java
+Maven --> AvroSchemas : generate Avro classes
+
+Producer --> Fixtures
+Producer --> Kafka : publish Avro records
+App --> Kafka : consume input topics
+App --> Kafka : publish enriched topics
+Consumer --> Kafka : read output topics
+Consumer --> Expected : compare results
+Kafka --> SchemaRegistry : schema ids / compatibility
+
+note bottom of AvroSchemas
+src/main/avro is the build source of truth.
+schemas/ can remain as documentation copy.
+end note
+@enduml

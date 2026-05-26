@@ -1,0 +1,41 @@
+@startuml business-context
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Upstream\nCustomer Source" as CustomerSource
+actor "Upstream\nAccount Source" as AccountSource
+actor "Upstream\nBalance Source" as BalanceSource
+
+queue "input.customer\nkey = customerId\nvalue = BIAN_CUSTOMER" as InputCustomer
+queue "input.account\nkey = accountId\nvalue = BIAN_ACCOUNT" as InputAccount
+queue "input.account.balance\nkey = accountId\nvalue = BIAN_BALANCE" as InputBalance
+
+component "Kafka Streams Application\nBanking Enrichment Topology" as StreamsApp
+
+queue "account.balance.enriched\nkey = accountId\nvalue = ENRICHED_ACCOUNT_BALANCE" as OutputAccountBalance
+queue "customer.account.enriched\nkey = customerId\nvalue = ENRICHED_CUSTOMER_ACCOUNT" as OutputCustomerAccount
+
+actor "Downstream\nAccount Consumers" as AccountConsumers
+actor "Downstream\nCustomer Consumers" as CustomerConsumers
+
+CustomerSource --> InputCustomer
+AccountSource --> InputAccount
+BalanceSource --> InputBalance
+
+InputCustomer --> StreamsApp
+InputAccount --> StreamsApp
+InputBalance --> StreamsApp
+
+StreamsApp --> OutputAccountBalance
+StreamsApp --> OutputCustomerAccount
+
+OutputAccountBalance --> AccountConsumers
+OutputCustomerAccount --> CustomerConsumers
+
+note bottom of StreamsApp
+Events arrive independently.
+The topology maintains stateful views
+and emits enriched records for downstream systems.
+end note
+@enduml

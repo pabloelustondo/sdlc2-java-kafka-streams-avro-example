@@ -1,0 +1,29 @@
+@startuml account-balance-enrichment
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+queue "input.account\nkey = accountId" as AccountTopic
+queue "input.account.balance\nkey = accountId" as BalanceTopic
+
+database "accounts\nKTable<String, BIAN_ACCOUNT>" as AccountsTable
+database "balances\nKTable<String, BIAN_BALANCE>" as BalancesTable
+
+component "Inner KTable-KTable Join\njoin key = accountId" as Join
+component "EnrichmentMapper\nAccount + Balance\n-> ENRICHED_ACCOUNT_BALANCE" as Mapper
+queue "account.balance.enriched\nkey = accountId" as OutputTopic
+
+AccountTopic --> AccountsTable
+BalanceTopic --> BalancesTable
+AccountsTable --> Join
+BalancesTable --> Join
+Join --> Mapper
+Mapper --> OutputTopic
+
+note bottom of Join
+Inner join means output is emitted only
+when both Account and Balance exist.
+Later updates on either side produce
+a new enriched account record.
+end note
+@enduml

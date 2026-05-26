@@ -1,0 +1,26 @@
+@startuml ai-role-workflow
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Pablo\nEngineering Owner" as Pablo
+component "Planner Agent" as Planner
+component "Builder Agent" as Builder
+component "Tester Agent" as Tester
+component "Reviewer Agent" as Reviewer
+component "Documenter Agent" as Documenter
+component "Git Commit" as Commit
+
+Pablo --> Planner : define small task
+Planner --> Builder : implementation scope
+Builder --> Tester : code ready for tests
+Tester --> Reviewer : tests and findings
+Reviewer --> Pablo : review comments / risks
+Pablo --> Documenter : update docs when design stabilizes
+Pablo --> Commit : approve and commit
+
+note bottom
+Agents are workflow aids only.
+The deliverable remains the working Java/Kafka Streams solution.
+end note
+@enduml

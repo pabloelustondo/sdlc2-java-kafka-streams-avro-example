@@ -1,0 +1,81 @@
+@startuml domain-model
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide methods
+
+class BIAN_CUSTOMER {
+  +customerId: string
+  +firstName: string
+  +lastName: string
+  +email: string
+}
+
+class BIAN_ACCOUNT {
+  +accountId: string
+  +customerId: string
+  +accountType: AccountType
+  +currency: string
+  +openedDate: string
+}
+
+class BIAN_BALANCE {
+  +accountId: string
+  +availableBalance: double
+  +ledgerBalance: double
+  +asOfTimestamp: string
+}
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+  CREDIT
+}
+
+class ENRICHED_ACCOUNT_BALANCE {
+  +accountId: string
+  +customerId: string
+  +accountType: AccountType
+  +currency: string
+  +openedDate: string
+  +balance: AccountBalance
+}
+
+class AccountBalance {
+  +availableBalance: double
+  +ledgerBalance: double
+  +asOfTimestamp: string
+}
+
+class ENRICHED_CUSTOMER_ACCOUNT {
+  +customerId: string
+  +firstName: string
+  +lastName: string
+  +email: string
+  +accounts: CustomerAccount[]
+}
+
+class CustomerAccount {
+  +accountId: string
+  +accountType: CustomerAccountType
+  +currency: string
+  +openedDate: string
+}
+
+enum CustomerAccountType {
+  CHECKING
+  SAVINGS
+  CREDIT
+}
+
+BIAN_CUSTOMER "1" o-- "0..*" BIAN_ACCOUNT : owns
+BIAN_ACCOUNT "1" o-- "0..1" BIAN_BALANCE : has current balance
+BIAN_ACCOUNT --> AccountType
+ENRICHED_ACCOUNT_BALANCE *-- AccountBalance
+ENRICHED_CUSTOMER_ACCOUNT *-- "0..*" CustomerAccount
+CustomerAccount --> CustomerAccountType
+
+note right of BIAN_ACCOUNT
+Input account is keyed by accountId.
+For customer enrichment, it must be grouped by customerId.
+end note
+@enduml

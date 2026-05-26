@@ -1,0 +1,32 @@
+@startuml sample-processing-sequence
+skinparam shadowing false
+autonumber
+
+actor "SampleDataProducer" as Producer
+participant "input.customer" as CustomerTopic
+participant "input.account" as AccountTopic
+participant "input.account.balance" as BalanceTopic
+participant "Kafka Streams\nTopology" as Streams
+participant "account.balance.enriched" as AccountBalanceOutput
+participant "customer.account.enriched" as CustomerAccountOutput
+
+Producer -> CustomerTopic : key=CUST-001\nBIAN_CUSTOMER Jane Doe
+Producer -> AccountTopic : key=ACC-1001\nBIAN_ACCOUNT customerId=CUST-001
+Producer -> AccountTopic : key=ACC-1002\nBIAN_ACCOUNT customerId=CUST-001
+Producer -> BalanceTopic : key=ACC-1001\nBIAN_BALANCE
+Producer -> BalanceTopic : key=ACC-1002\nBIAN_BALANCE
+
+CustomerTopic -> Streams : materialize customers KTable
+AccountTopic -> Streams : materialize accounts KTable
+BalanceTopic -> Streams : materialize balances KTable
+
+Streams -> AccountBalanceOutput : key=ACC-1001\nENRICHED_ACCOUNT_BALANCE
+Streams -> AccountBalanceOutput : key=ACC-1002\nENRICHED_ACCOUNT_BALANCE
+Streams -> CustomerAccountOutput : key=CUST-001\nENRICHED_CUSTOMER_ACCOUNT\naccounts=[ACC-1001, ACC-1002]
+
+note right of Streams
+The exact number of intermediate customer outputs
+can vary depending on arrival order and join type.
+Tests should assert the final state per key.
+end note
+@enduml
