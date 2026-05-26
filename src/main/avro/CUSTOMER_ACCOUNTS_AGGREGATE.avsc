@@ -1,0 +1,39 @@
+{
+  "type": "record",
+  "name": "CUSTOMER_ACCOUNTS_AGGREGATE",
+  "namespace": "com.example.bian.internal",
+  "fields": [
+    {
+      "name": "customerId",
+      "type": "string"
+    },
+    {
+      "name": "accounts",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "AggregatedCustomerAccount",
+          "fields": [
+            {
+              "name": "accountId",
+              "type": "string"
+            },
+            {
+              "name": "accountType",
+              "type": "string"
+            },
+            {
+              "name": "currency",
+              "type": "string"
+            },
+            {
+              "name": "openedDate",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
