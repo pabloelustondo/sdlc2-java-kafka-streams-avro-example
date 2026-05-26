@@ -1,0 +1,66 @@
+{
+    "type": "record",
+    "name": "ENRICHED_ACCOUNT_BALANCE",
+    "namespace": "com.example.bian.enriched",
+    "doc": "Account enriched with current balance information",
+    "fields": [
+        {
+            "name": "accountId",
+            "type": "string",
+            "doc": "Unique identifier of the account"
+        },
+        {
+            "name": "customerId",
+            "type": "string",
+            "doc": "Identifier of the owning customer"
+        },
+        {
+            "name": "accountType",
+            "type": {
+                "type": "enum",
+                "name": "AccountType",
+                "symbols": [
+                    "CHECKING",
+                    "SAVINGS",
+                    "CREDIT"
+                ]
+            },
+            "doc": "Type of financial account"
+        },
+        {
+            "name": "currency",
+            "type": "string",
+            "doc": "ISO currency code of the account"
+        },
+        {
+            "name": "openedDate",
+            "type": "string",
+            "doc": "Account opening date (ISO-8601)"
+        },
+        {
+            "name": "balance",
+            "type": {
+                "type": "record",
+                "name": "AccountBalance",
+                "doc": "Balance snapshot for the account",
+                "fields": [
+                    {
+                        "name": "availableBalance",
+                        "type": "double",
+                        "doc": "Available balance"
+                    },
+                    {
+                        "name": "ledgerBalance",
+                        "type": "double",
+                        "doc": "Ledger balance"
+                    },
+                    {
+                        "name": "asOfTimestamp",
+                        "type": "string",
+                        "doc": "Timestamp when the balance was calculated (ISO-8601)"
+                    }
+                ]
+            }
+        }
+    ]
+}

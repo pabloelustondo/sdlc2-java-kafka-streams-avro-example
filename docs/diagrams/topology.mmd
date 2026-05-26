@@ -1,0 +1,13 @@
+flowchart LR
+  A[input.account] --> AT[Account KTable]
+  B[input.account.balance] --> BT[Balance KTable]
+  AT --> ABJ[Join by accountId]
+  BT --> ABJ
+  ABJ --> ABE[account.balance.enriched]
+
+  C[input.customer] --> CT[Customer KTable]
+  A --> GB[Group accounts by customerId]
+  GB --> AGG[Aggregate account list]
+  CT --> CJ[Join customer + accounts]
+  AGG --> CJ
+  CJ --> CAE[customer.account.enriched]

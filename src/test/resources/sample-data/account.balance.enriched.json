@@ -1,0 +1,12 @@
+{
+    "accountId": "ACC-1001",
+    "customerId": "CUST-001",
+    "accountType": "CHECKING",
+    "currency": "CAD",
+    "openedDate": "2021-03-15",
+    "balance": {
+        "availableBalance": 1250.75,
+        "ledgerBalance": 1300.75,
+        "asOfTimestamp": "2026-04-08T10:30:00Z"
+    }
+}

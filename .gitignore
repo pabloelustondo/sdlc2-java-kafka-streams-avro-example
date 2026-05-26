@@ -1,0 +1,38 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# VS Code local state
+.vscode/.ropeproject/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker / local runtime data
+.redpanda/
+kafka-data/
+zookeeper-data/
+schema-registry-data/
+
+# Environment files
+.env
+.env.*
+
+# Generated files that should not be committed unless intentionally reviewed
+*.tmp
+*.bak

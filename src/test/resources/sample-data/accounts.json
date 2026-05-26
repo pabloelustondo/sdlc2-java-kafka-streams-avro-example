@@ -1,0 +1,23 @@
+[
+  {
+    "accountId": "ACC-1001",
+    "customerId": "CUST-001",
+    "accountType": "CHECKING",
+    "currency": "CAD",
+    "openedDate": "2021-03-15"
+  },
+  {
+    "accountId": "ACC-1002",
+    "customerId": "CUST-001",
+    "accountType": "SAVINGS",
+    "currency": "CAD",
+    "openedDate": "2022-06-01"
+  },
+  {
+    "accountId": "ACC-2001",
+    "customerId": "CUST-002",
+    "accountType": "CHECKING",
+    "currency": "USD",
+    "openedDate": "2020-11-10"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run Banking Streams Application",
+      "request": "launch",
+      "mainClass": "com.pabloelustondo.sdlc2.kafka.streams.BankingStreamsApplication",
+      "projectName": "sdlc2-java-kafka-streams-avro-example"
+    }
+  ]
+}

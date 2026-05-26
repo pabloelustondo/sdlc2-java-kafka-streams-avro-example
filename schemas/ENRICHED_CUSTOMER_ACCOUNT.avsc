@@ -1,0 +1,59 @@
+{
+    "type": "record",
+    "name": "ENRICHED_CUSTOMER_ACCOUNT",
+    "namespace": "com.example.bian.enriched",
+    "fields": [
+        {
+            "name": "customerId",
+            "type": "string"
+        },
+        {
+            "name": "firstName",
+            "type": "string"
+        },
+        {
+            "name": "lastName",
+            "type": "string"
+        },
+        {
+            "name": "email",
+            "type": "string"
+        },
+        {
+            "name": "accounts",
+            "type": {
+                "type": "array",
+                "items": {
+                    "type": "record",
+                    "name": "CustomerAccount",
+                    "fields": [
+                        {
+                            "name": "accountId",
+                            "type": "string"
+                        },
+                        {
+                            "name": "accountType",
+                            "type": {
+                                "type": "enum",
+                                "name": "CustomerAccountType",
+                                "symbols": [
+                                    "CHECKING",
+                                    "SAVINGS",
+                                    "CREDIT"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "currency",
+                            "type": "string"
+                        },
+                        {
+                            "name": "openedDate",
+                            "type": "string"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

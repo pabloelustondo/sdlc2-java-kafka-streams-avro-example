@@ -1,0 +1,20 @@
+[
+  {
+    "accountId": "ACC-1001",
+    "availableBalance": 1250.75,
+    "ledgerBalance": 1300.75,
+    "asOfTimestamp": "2026-04-08T10:30:00Z"
+  },
+  {
+    "accountId": "ACC-1002",
+    "availableBalance": 9800.5,
+    "ledgerBalance": 9800.5,
+    "asOfTimestamp": "2026-04-08T10:30:00Z"
+  },
+  {
+    "accountId": "ACC-2001",
+    "availableBalance": 300.0,
+    "ledgerBalance": 450.0,
+    "asOfTimestamp": "2026-04-08T10:30:00Z"
+  }
+]

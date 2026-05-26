@@ -1,0 +1,35 @@
+{
+  "type": "record",
+  "name": "BIAN_ACCOUNT",
+  "namespace": "com.example.bian",
+  "fields": [
+    {
+      "name": "accountId",
+      "type": "string"
+    },
+    {
+      "name": "customerId",
+      "type": "string"
+    },
+    {
+      "name": "accountType",
+      "type": {
+        "type": "enum",
+        "name": "AccountType",
+        "symbols": [
+          "CHECKING",
+          "SAVINGS",
+          "CREDIT"
+        ]
+      }
+    },
+    {
+      "name": "currency",
+      "type": "string"
+    },
+    {
+      "name": "openedDate",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "customerId": "CUST-001",
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "email": "jane.doe@example.com",
+    "accounts": [
+      {
+        "accountId": "ACC-1001",
+        "accountType": "CHECKING",
+        "currency": "CAD",
+        "openedDate": "2021-03-15"
+      },
+      {
+        "accountId": "ACC-1002",
+        "accountType": "SAVINGS",
+        "currency": "CAD",
+        "openedDate": "2022-06-01"
+      }
+    ]
+  },
+  {
+    "customerId": "CUST-002",
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@example.com",
+    "accounts": [
+      {
+        "accountId": "ACC-2001",
+        "accountType": "CHECKING",
+        "currency": "USD",
+        "openedDate": "2020-11-10"
+      }
+    ]
+  }
+]

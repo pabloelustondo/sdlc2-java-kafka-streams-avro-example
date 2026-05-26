@@ -1,0 +1,23 @@
+{
+  "type": "record",
+  "name": "BIAN_CUSTOMER",
+  "namespace": "com.example.bian",
+  "fields": [
+    {
+      "name": "customerId",
+      "type": "string"
+    },
+    {
+      "name": "firstName",
+      "type": "string"
+    },
+    {
+      "name": "lastName",
+      "type": "string"
+    },
+    {
+      "name": "email",
+      "type": "string"
+    }
+  ]
+}

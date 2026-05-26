@@ -1,0 +1,7 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "files.trimTrailingWhitespace": true,
+  "editor.formatOnSave": true,
+  "markdown.preview.breaks": true
+}

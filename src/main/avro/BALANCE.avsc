@@ -1,0 +1,23 @@
+{
+  "type": "record",
+  "name": "BIAN_BALANCE",
+  "namespace": "com.example.bian",
+  "fields": [
+    {
+      "name": "accountId",
+      "type": "string"
+    },
+    {
+      "name": "availableBalance",
+      "type": "double"
+    },
+    {
+      "name": "ledgerBalance",
+      "type": "double"
+    },
+    {
+      "name": "asOfTimestamp",
+      "type": "string"
+    }
+  ]
+}
